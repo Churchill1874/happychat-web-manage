@@ -9,6 +9,7 @@ import {
     ProFormSwitch,
     ProFormTextArea,
     ProFormDatePicker,
+    ProFormDigit,
     ProFormInstance
 } from '@ant-design/pro-components';
 import { Card, Typography, message, Button, Space } from 'antd';
@@ -35,7 +36,8 @@ export interface Member {
     tg?: string;
     address?: string;
     ip?: string;
-    campType?: string;
+    campType?: number;
+    temper?: number;
     /** yyyy-MM-dd HH:mm:ss */
     createTime: string;
     createName?: string;
@@ -158,7 +160,7 @@ const Detail = () => {
                                         1: { text: '正常', status: 'Success' },
                                     }}
                                 />
-                                {/*                                 <ProDescriptions.Item
+                                <ProDescriptions.Item
                                     label="阵营"
                                     dataIndex="campType"
                                     valueEnum={{
@@ -166,7 +168,11 @@ const Detail = () => {
                                         1: { text: '红营', color: 'red' },
                                         2: { text: '蓝营', color: 'blue' }
                                     }}
-                                /> */}
+                                />
+                                <ProDescriptions.Item
+                                    label="躁动值"
+                                    render={() => (data?.isBot ? (data?.temper ?? '-') : '-')}
+                                />
                                 <ProDescriptions.Item label="余额" dataIndex="balance" />
 
                                 <ProDescriptions.Item label="修改人" dataIndex="updateName" />
@@ -354,17 +360,26 @@ const Detail = () => {
 
 
 
-                            {/*                             <ProFormSelect
+                            <ProFormSelect
                                 label="阵营"
                                 name="campType"
                                 width="md"
                                 options={[
-                                    { label: '无', value: '0' },
-                                    { label: '红营', value: '1' },
-                                    { label: '蓝营', value: '2' },
+                                    { label: '无', value: 0 },
+                                    { label: '红营（中国/朝鲜/俄罗斯立场）', value: 1 },
+                                    { label: '蓝营（美国/西方立场）', value: 2 },
                                 ]}
+                            />
 
-                            /> */}
+                            <ProFormDigit
+                                label="躁动值（机器人）"
+                                name="temper"
+                                width="md"
+                                min={1}
+                                max={100}
+                                fieldProps={{ precision: 0 }}
+                                tooltip="1-100，只对机器人生效。数值越高评论越容易暴躁、阴阳怪气；100 每次都暴躁，1 很理智"
+                            />
 
                             <ProFormText label="余额" name="balance" width="md" />
 

@@ -70,7 +70,7 @@ const MemberManagement: React.FC = () => {
             )
         },
         { title: '注册时间', dataIndex: 'createTime', width: 100, search: false, align: 'center' },
-        /*         {
+        {
                     title: '阵营',
                     dataIndex: 'campType',
                     align: 'center',
@@ -84,7 +84,7 @@ const MemberManagement: React.FC = () => {
                             2: { text: '蓝营', color: 'blue' },
                         };
         
-                        const cfg = map[record.campType as '0' | '1' | '2'];
+                        const cfg = map[String(record.campType ?? 0) as '0' | '1' | '2'];
         
                         return (
                             <span style={{ color: cfg?.color }}>
@@ -92,7 +92,11 @@ const MemberManagement: React.FC = () => {
                             </span>
                         )
                     }
-                }, */
+                },
+        {
+            title: '躁动值', dataIndex: 'temper', width: 60, align: 'center', search: false,
+            render: (_, record: any) => (record.isBot ? record.temper ?? '-' : '-'),
+        },
         // ✅ 新增：详情按钮
         {
             title: '操作',
