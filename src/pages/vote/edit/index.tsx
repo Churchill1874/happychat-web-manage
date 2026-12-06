@@ -238,7 +238,7 @@ const VoteEdit: React.FC = () => {
                 type="warning"
                 showIcon
                 style={{ marginBottom: 12 }}
-                message="该投票已有人参与：修改选项文字会保留票数；删除选项会同时删除该选项的所有投票记录。"
+                message="该投票已有人参与：修改选项文字会保留票数；删除选项会同时删除该选项的投票记录，只投了该选项的人可以重新投票。"
               />
             )}
 

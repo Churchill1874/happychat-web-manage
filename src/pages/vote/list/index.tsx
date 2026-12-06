@@ -102,7 +102,7 @@ const VoteList: React.FC = () => {
             onClick={() => {
               modal.confirm({
                 title: '确认删除？',
-                content: '会同时删除所有选项和投票记录，无法恢复',
+                content: '会同时删除所有选项、投票记录、评论和浏览记录，无法恢复',
                 okType: 'danger',
                 onOk: async () => {
                   await deleteVote({ id: record.id });
