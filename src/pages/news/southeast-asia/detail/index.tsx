@@ -29,6 +29,8 @@ export interface SoutheastAsiaType {
     title: string;
     createTime: string;
     createName?: string;
+    sourceUrl?: string;
+    publishTime?: string;
 }
 
 const Detail = () => {
@@ -216,6 +218,16 @@ const Detail = () => {
                                 />
                                 <ProDescriptions.Item label="创建人" dataIndex="createName" />
                                 <ProDescriptions.Item label="创建时间" dataIndex="createTime" />
+                                <ProDescriptions.Item label="原文发布时间" dataIndex="publishTime" />
+                                <ProDescriptions.Item
+                                    label="原文链接"
+                                    dataIndex="sourceUrl"
+                                    render={(_, record) =>
+                                        record?.sourceUrl ? (
+                                            <a href={record.sourceUrl} target="_blank" rel="noopener noreferrer">打开</a>
+                                        ) : '-'
+                                    }
+                                />
                             </ProDescriptions>
                         </Card>
 
@@ -230,6 +242,7 @@ const Detail = () => {
                                             <div key={index} className="detail-img">
                                                 <Image
                                                     src={getImgUrl(img)}
+                                                    referrerPolicy="no-referrer"
                                                     alt='' />
                                             </div>))
                                     ) : (
@@ -399,7 +412,7 @@ const Detail = () => {
                                     {imageList.map((img, index) => (
                                         <div key={index} className="detail-img">
 
-                                            <Image src={getImgUrl(img)} style={{ padding: 10 }} />
+                                            <Image src={getImgUrl(img)} referrerPolicy="no-referrer" style={{ padding: 10 }} />
 
                                             <div
                                                 className="img-delete"
