@@ -1,10 +1,10 @@
 // 目标路径: src/pages/vote/list/index.tsx
 import { ProTable } from '@ant-design/pro-components';
 import type { ActionType, ProColumns } from '@ant-design/pro-components';
-import { App, Button, Image, Input, message, Modal, Progress, Space, Tag } from 'antd';
+import { App, Button, Image, Input, message, Modal, Progress, Radio, Space, Tag } from 'antd';
 import { history } from '@umijs/max';
 import { useRef, useState } from 'react';
-import { deleteVote, sendVoteBotComments, votePage, votePercent, VoteType } from '@/services/vote';
+import { deleteVote, sendVoteBotComments, sendVoteBotVotes, votePage, votePercent, VoteType } from '@/services/vote';
 import './index.less';
 
 const VoteList: React.FC = () => {
@@ -17,6 +17,11 @@ const VoteList: React.FC = () => {
   // 机器评论
   const [botVote, setBotVote] = useState<VoteType | null>(null);
   const [botText, setBotText] = useState('');
+
+  // 机器投票
+  const [botVoteTarget, setBotVoteTarget] = useState<VoteType | null>(null);
+  const [botVoteImmediate, setBotVoteImmediate] = useState(false);
+  const [botVoteLoading, setBotVoteLoading] = useState(false);
 
   const columns: ProColumns<VoteType>[] = [
     { title: '序号', align: 'center', valueType: 'indexBorder', width: 40, search: false },
@@ -83,7 +88,7 @@ const VoteList: React.FC = () => {
       title: '操作',
       align: 'center',
       valueType: 'option',
-      width: 200,
+      width: 260,
       fixed: 'right',
       render: (_, record) => (
         <Space>
@@ -97,6 +102,16 @@ const VoteList: React.FC = () => {
           >
             机器评论
           </a>
+          {!record.ended && (
+            <a
+              onClick={() => {
+                setBotVoteImmediate(false);
+                setBotVoteTarget(record);
+              }}
+            >
+              机器投票
+            </a>
+          )}
           <a
             style={{ color: '#ff4d4f' }}
             onClick={() => {
@@ -215,6 +230,36 @@ const VoteList: React.FC = () => {
           autoSize={{ minRows: 6 }}
           placeholder="每行一条评论，会随机分配给机器人账号"
         />
+      </Modal>
+
+      {/* 机器投票 */}
+      <Modal
+        open={!!botVoteTarget}
+        title={`机器人随机投票 - ${botVoteTarget?.title || ''}`}
+        confirmLoading={botVoteLoading}
+        onCancel={() => setBotVoteTarget(null)}
+        onOk={async () => {
+          setBotVoteLoading(true);
+          try {
+            const res = await sendVoteBotVotes({ id: botVoteTarget!.id, immediate: botVoteImmediate });
+            const d = res.data;
+            message.success(
+              `抽中 ${d.selected}/${d.botTotal} 个机器人，${d.immediate ? '已投票' : '已安排'} ${d.voted} 个，已投过跳过 ${d.skipped} 个`,
+            );
+            setBotVoteTarget(null);
+            actionRef.current?.reload();
+          } finally {
+            setBotVoteLoading(false);
+          }
+        }}
+      >
+        <p>随机抽取「机器人总数/2 ~ 机器人总数」个机器人账号随机投票，已投过的账号自动跳过，每次随机给选项定偏向。</p>
+        <Radio.Group value={botVoteImmediate} onChange={(e) => setBotVoteImmediate(e.target.value)}>
+          <Space direction="vertical">
+            <Radio value={false}>分散执行（随机安排在北京时间今天 08:00-24:00）</Radio>
+            <Radio value={true}>立即投票</Radio>
+          </Space>
+        </Radio.Group>
       </Modal>
     </>
   );

@@ -67,6 +67,14 @@ export async function sendVoteBotComments(param: { id: string; contentList: stri
   return request('/api/manage/vote/sendBotComments', { method: 'POST', data: param });
 }
 
+// 机器人随机投票：随机抽 机器人总数/2 ~ 机器人总数 个机器人投票，已投过的跳过
+export async function sendVoteBotVotes(param: { id: string; immediate: boolean }) {
+  return request<{ botTotal: number; selected: number; voted: number; skipped: number; immediate: boolean }>(
+    '/api/manage/vote/sendBotVotes',
+    { method: 'POST', data: param },
+  );
+}
+
 // 计算百分比：票数 / 参与人数（多选时各项相加可能超过100%）
 export function votePercent(count: number | undefined, voterCount: number | undefined): number {
   if (!voterCount || !count) return 0;
