@@ -75,6 +75,48 @@ export async function sendVoteBotVotes(param: { id: string; immediate: boolean }
   );
 }
 
+// 阵营机器人账号
+export interface CampBot {
+  id: string;
+  name: string;
+  avatarPath?: string;
+  city?: string;
+  gender?: string;
+}
+
+export async function getCampBots() {
+  return request<{ red: CampBot[]; blue: CampBot[] }>('/api/manage/vote/campBots', { method: 'POST', data: {} });
+}
+
+// 阵营评论延时任务
+export interface CampCommentTask {
+  id: string;
+  voteId: string;
+  playerId: string;
+  playerName: string;
+  campType: 0 | 1 | 2;
+  content: string;
+  executeTime: string;
+  status: 0 | 1 | 2 | 3; // 0待发送 1已发送 2发送失败 3已取消
+  sendTime?: string;
+  failReason?: string;
+  createTime: string;
+  createName?: string;
+}
+
+// 阵营评论入延时队列：playerId 不传则在该阵营随机选，随机延时 10-1800 分钟后发送
+export async function sendCampBotComment(param: { id: string; camp: 1 | 2; playerId?: string; content: string }) {
+  return request<CampCommentTask>('/api/manage/vote/sendCampBotComment', { method: 'POST', data: param });
+}
+
+export async function getCampCommentTasks(param: { id: string }) {
+  return request<CampCommentTask[]>('/api/manage/vote/campCommentTasks', { method: 'POST', data: param });
+}
+
+export async function cancelCampCommentTask(param: { id: string }) {
+  return request('/api/manage/vote/cancelCampCommentTask', { method: 'POST', data: param });
+}
+
 // 计算百分比：票数 / 参与人数（多选时各项相加可能超过100%）
 export function votePercent(count: number | undefined, voterCount: number | undefined): number {
   if (!voterCount || !count) return 0;

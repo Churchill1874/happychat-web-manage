@@ -5,6 +5,7 @@ import { App, Button, Image, Input, message, Modal, Progress, Radio, Space, Tag 
 import { history } from '@umijs/max';
 import { useRef, useState } from 'react';
 import { deleteVote, sendVoteBotComments, sendVoteBotVotes, votePage, votePercent, VoteType } from '@/services/vote';
+import CampCommentModal from './CampCommentModal';
 import './index.less';
 
 const VoteList: React.FC = () => {
@@ -17,6 +18,9 @@ const VoteList: React.FC = () => {
   // 机器评论
   const [botVote, setBotVote] = useState<VoteType | null>(null);
   const [botText, setBotText] = useState('');
+
+  // 阵营评论
+  const [campVote, setCampVote] = useState<VoteType | null>(null);
 
   // 机器投票
   const [botVoteTarget, setBotVoteTarget] = useState<VoteType | null>(null);
@@ -102,6 +106,7 @@ const VoteList: React.FC = () => {
           >
             机器评论
           </a>
+          <a onClick={() => setCampVote(record)}>阵营评论</a>
           {!record.ended && (
             <a
               onClick={() => {
@@ -231,6 +236,9 @@ const VoteList: React.FC = () => {
           placeholder="每行一条评论，会随机分配给机器人账号"
         />
       </Modal>
+
+      {/* 阵营评论 */}
+      <CampCommentModal vote={campVote} onClose={() => setCampVote(null)} onSent={() => actionRef.current?.reload()} />
 
       {/* 机器投票 */}
       <Modal
