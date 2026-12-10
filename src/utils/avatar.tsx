@@ -5,7 +5,7 @@
 
 export const MALE_AVATAR_MAX = 10;
 export const FEMALE_AVATAR_START = 51;
-export const FEMALE_AVATAR_MAX = 55;
+export const FEMALE_AVATAR_MAX = 58;
 
 const range = (start: number, end: number) =>
     Array.from({ length: Math.max(0, end - start + 1) }, (_, i) => start + i);
