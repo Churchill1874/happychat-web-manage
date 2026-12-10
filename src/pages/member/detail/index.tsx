@@ -15,6 +15,7 @@ import {
 import { Card, Typography, message, Button, Space } from 'antd';
 import { calcAge } from '@/utils/date';
 import './index.less';
+import { avatarOptions } from '@/utils/avatar';
 
 export interface Member {
     id: string; // Long → string（后端用了 ToStringSerializer）
@@ -257,18 +258,7 @@ const Detail = () => {
                                 name="avatarPath"
                                 label="头像"
                                 width="md"
-                                options={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => ({
-                                    value: String(i),
-                                    label: (
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                            <img
-                                                src={require(`@/assets/avatars/${i}.jpg`)}
-                                                style={{ width: 35, height: 35, borderRadius: '20%' }}
-                                            />
-                                            头像{i}
-                                        </div>
-                                    )
-                                }))}
+                                options={avatarOptions(35)}
                             />
 
                             <ProFormSelect

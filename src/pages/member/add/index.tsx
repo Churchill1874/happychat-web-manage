@@ -2,6 +2,7 @@ import { PageContainer, ProForm, ProFormText, ProFormSelect, ProFormDatePicker, 
 import { message,Button } from 'antd';
 import { history } from '@umijs/max';
 import { addMember } from '@/services/member';
+import { avatarOptions } from '@/utils/avatar';
 
 const MemberAdd = () => {
     const handleFinish = async (values: any) => {
@@ -117,18 +118,7 @@ const MemberAdd = () => {
                     width="md"
                     name="avatarPath"
                     label="头像"
-                    options={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => ({
-                        value: String(i),
-                        label: (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <img
-                                    src={require(`@/assets/avatars/${i}.jpg`)}
-                                    style={{ width: 30, height: 30, borderRadius: '20%' }}
-                                />
-                                头像{i}
-                            </div>
-                        )
-                    }))}
+                    options={avatarOptions(30)}
                 />
 
 
