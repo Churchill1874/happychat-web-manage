@@ -13,6 +13,16 @@ import {
   VoteType,
 } from '@/services/vote';
 
+// avatarPath 是头像编号，图片在 src/assets/avatars/{编号}.jpg；编号缺失或图片不存在时显示昵称首字
+const avatarSrc = (avatarPath?: string) => {
+  if (!avatarPath) return undefined;
+  try {
+    return require(`@/assets/avatars/${avatarPath}.jpg`);
+  } catch {
+    return undefined;
+  }
+};
+
 const STATUS_TAG: Record<number, { text: string; color: string }> = {
   0: { text: '待发送', color: 'processing' },
   1: { text: '已发送', color: 'success' },
@@ -117,7 +127,11 @@ const CampCommentModal: React.FC<Props> = ({ vote, onClose, onSent }) => {
               }}
             >
               <List.Item.Meta
-                avatar={<Avatar size="small" src={b.avatarPath}>{b.name?.[0]}</Avatar>}
+                avatar={
+                  <Avatar size={30} shape="square" style={{ borderRadius: '20%' }} src={avatarSrc(b.avatarPath)}>
+                    {b.name?.[0]}
+                  </Avatar>
+                }
                 title={b.name}
                 description={[b.gender, b.city].filter(Boolean).join(' · ') || undefined}
               />
